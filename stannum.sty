@@ -1393,6 +1393,7 @@ This page is intentionally left blank.%
 \DeclareRobustCommand{\cod}{\operatorname{Cod}}
 \DeclareRobustCommand{\cof}{\operatorname{cof}}
 \DeclareRobustCommand{\Corr}{\operatorname{Corr}}
+\DeclareRobustCommand{\cost}{\operatorname{cost}}
 \DeclareRobustCommand{\cov}{\operatorname{cov}}
 \DeclareRobustCommand{\curl}{\operatorname{curl}}
 \DeclareRobustCommand{\diag}{\operatorname{diag}}
@@ -1763,7 +1764,7 @@ This page is intentionally left blank.%
 
 \declaretheoremstyle[
   % headfont=\color{blue!40!black}\normalfont\bfseries,
-  headfont=\color{blue}\sffamily,
+  headfont=\color{Cerulean}\sffamily,
   spaceabove=2pt,
   spacebelow=12pt,
   bodyfont=\normalfont,
@@ -1803,14 +1804,14 @@ This page is intentionally left blank.%
 
 \declaretheorem[style=solnhead,name=Solution]{solution}
 \declaretheorem[style=solnhead,name=Solution,numbered=no]{solution*}
-\declaretheorem[style=solnhead,name=Proof,sibling=solution,numberwithin=problem]{vproof}
-\declaretheorem[style=solnhead,name=Proof,numbered=no,sibling=solution]{vproof*}
-\declaretheorem[style=subsolnhead,name=Proof,sibling=solution,numberwithin=problem]{vsproof}
-\declaretheorem[style=subsolnhead,name=Proof,numbered=no,sibling=solution]{vsproof*}
+\declaretheorem[style=solnhead,name=Proof,sibling=solution,numberwithin=problem]{varproof}
+\declaretheorem[style=solnhead,name=Proof,numbered=no,sibling=solution]{varproof*}
+\declaretheorem[style=subsolnhead,name=Proof,sibling=solution,numberwithin=problem]{varsubproof}
+\declaretheorem[style=subsolnhead,name=Proof,numbered=no,sibling=solution]{varsubproof*}
 
 \declaretheorem[style=thmbluebox,name=Theorem]{theorem}
 \declaretheorem[style=thmbluebox,name=Theorem,numbered=no]{theorem*}
-\declaretheorem[style=thmbluebox,name=Axiom]{axiom}
+\declaretheorem[style=thmbluebox,name=Axiom,sibling=theorem,numberwithin=problem]{axiom}
 \declaretheorem[style=thmbluebox,name=Axiom,numbered=no]{axiom*}
 \declaretheorem[style=thmcerubox,name=Lemma,sibling=theorem,numberwithin=problem]{lemma}
 \declaretheorem[style=thmcerubox,name=Lemma,numbered=no]{lemma*}
@@ -1836,9 +1837,9 @@ This page is intentionally left blank.%
 \declaretheorem[style=basehead,name=Exercise,numbered=no]{exercise*}
 \declaretheorem[style=basehead,name=Question,sibling=theorem,numberwithin=problem]{ques}
 \declaretheorem[style=basehead,name=Question,numbered=no]{ques*}
-\declaretheorem[style=thmgreenbox,name=Proposition]{proposition}
+\declaretheorem[style=thmgreenbox,name=Proposition,sibling=theorem,numberwithin=problem]{proposition}
 \declaretheorem[style=thmgreenbox,name=Proposition,numbered=no]{proposition*}
-\declaretheorem[style=thmgreenbox,name=Claim]{claim}
+\declaretheorem[style=thmgreenbox,name=Claim,sibling=theorem,numberwithin=problem]{claim}
 \declaretheorem[style=thmgreenbox,name=Claim,numbered=no]{claim*}
 \declaretheorem[style=remarkhead,name=Remark]{remark}
 \declaretheorem[style=remarkhead,name=Remark,numbered=no]{remark*}
@@ -1875,11 +1876,11 @@ This page is intentionally left blank.%
 \mdfdefinestyle{problemstatement}{style=mdboxybox,frametitle={Problem Statement}}
 \newmdenv[style=problemstatement]{probstat}
 
-\newenvironment{prf}[1][\textcolor{azure}{\proofname}]{\renewcommand\qedsymbol{$\square$}\renewcommand{\proofname}{Proof}\proof[\textcolor{blue}{#1}]}{\endproof}
-\newenvironment{sprf}[1][\textcolor{azure}{\proofname}]{\renewcommand\qedsymbol{$\triangle$}\renewcommand{\proofname}{Proof}\proof[\textcolor{blue}{#1}]}{\endproof}
+\newenvironment{prf}[1][\proofname]{\renewcommand\qedsymbol{$\square$}\renewcommand{\proofname}{Proof}\proof[#1]}{\endproof}
+\newenvironment{subprf}[1][\proofname]{\renewcommand\qedsymbol{$\triangle$}\renewcommand{\proofname}{Proof}\proof[#1]}{\endproof}
 
 \newenvironment{soln}[1][\proofname]{\renewcommand\qedsymbol{$\square$}\renewcommand{\proofname}{Solution}\proof[#1]}{\endproof}
-\newenvironment{vsoln}[1][\textcolor{azure}{\proofname}]{\renewcommand\qedsymbol{$\square$}\renewcommand{\proofname}{Solution}\proof[\normalfont \sffamily\bfseries \textcolor{blue}{#1}]}{\endproof}
+\newenvironment{varsoln}[1][\textcolor{azure}{\proofname}]{\renewcommand\qedsymbol{$\square$}\renewcommand{\proofname}{Solution}\proof[\normalfont \sffamily\bfseries \textcolor{blue}{#1}]}{\endproof}
 
 
 \makeatletter
@@ -2017,3 +2018,10 @@ space after arrow=0.1ex,
 \newcommand{\rfactorial}[1]{%
   ^{\mspace{2mu}\overline{\mspace{-2mu}#1\mspace{-2mu}}\mspace{2mu}}%
 }
+\newcommand{\intinf}{\ensuremath{\int_{-\infty}^{\infty}}}
+
+% \setmathfont[range={up/{Latin,latin,Greek,greek},
+%                     bfup/{Latin,latin,Greek,greek}},
+%               script-features={},
+%               sscript-features={}
+%             ]{Neo Euler}
