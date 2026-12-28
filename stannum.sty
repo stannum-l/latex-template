@@ -68,24 +68,22 @@
 
 \linespread{1.075}
 
-% \usepackage{silence}
-% \WarningFilter{unicode-math}{I'm going to overwrite}
-\usepackage[default]{fontsetup}
-
-\usepackage{inputenc}
-\usepackage{fontspec}
-
 \newif\if@footsepline\@footseplinefalse
 \DeclareOption{footsepline}{\@footseplinetrue}
 \ProcessOptions \relax
 
 \@footseplinetrue
 
+\usepackage{mathtools}
+\usepackage{unicode-math}
+\usepackage[default]{fontsetup}
+
+\usepackage{inputenc}
+\usepackage{fontspec}
+
 \usepackage[dvipsnames]{xcolor}
 \usepackage[english]{babel}
 
-\usepackage{mathtools}
-\usepackage{unicode-math}
 
 \if@footsepline
 \usepackage[plainfootsepline=on,headsepline=0.5pt,footsepline=0.5pt]{scrlayer-scrpage}
