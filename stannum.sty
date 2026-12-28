@@ -68,7 +68,12 @@
 
 \linespread{1.075}
 
-\RequirePackage{mlmodern}
+% \usepackage{silence}
+% \WarningFilter{unicode-math}{I'm going to overwrite}
+\usepackage[default]{fontsetup}
+
+\usepackage{inputenc}
+\usepackage{fontspec}
 
 \newif\if@footsepline\@footseplinefalse
 \DeclareOption{footsepline}{\@footseplinetrue}
@@ -79,7 +84,8 @@
 \usepackage[dvipsnames]{xcolor}
 \usepackage[english]{babel}
 
-\usepackage[LSB,LSB2,T1]{fontenc}
+\usepackage{mathtools}
+\usepackage{unicode-math}
 
 \if@footsepline
 \usepackage[plainfootsepline=on,headsepline=0.5pt,footsepline=0.5pt]{scrlayer-scrpage}
@@ -87,15 +93,16 @@
 \usepackage[plainfootsepline=off,headsepline=0.5pt,footsepline=0pt]{scrlayer-scrpage}
 \fi
 
-% \usepackage[margin=0.75in]{geometry}
+\usepackage[a4paper, total={170mm,250mm}, left=20mm, top=20mm]{geometry}
 \usepackage{typearea}
-\usepackage{geometry}
+%\usepackage{geometry}
 \usepackage{mleftright}
 % \usepackage{fixmath}
 %\setlength{\textheight}{1.1\textheight}
 
+%\usepackage{yhmath, amssymb, titling}
 \usepackage[f]{esvect}
-\usepackage{commath, yhmath, amsmath, amsopn, multicol, amsfonts, amssymb, esint, amsthm, thmtools, subfig, mathdots}
+\usepackage{commath, amsmath, amsopn, multicol, amsfonts, esint, amsthm, thmtools, subfig, mathdots}
 \usepackage{upgreek, bold-extra, mathrsfs, tensor, multirow, ellipsis, chemfig, stackengine, asymptote, bbm, bookmark}
 \usepackage{xpatch, longtable, tabu, enumerate, xparse, array, witharrows}
 \usepackage{bbding, bold-extra}
@@ -107,15 +114,11 @@
 \usepackage{scalerel, eqparbox}
 \usepackage[version=4]{mhchem}
 \usepackage{hyperref}
-\hypersetup{colorlinks=true,urlcolor=RubineRed,linkcolor=RoyalBlue,citecolor=ForestGreen,filecolor=Magenta}
+% \hypersetup{colorlinks=true,urlcolor=RubineRed,linkcolor=RoyalBlue,citecolor=ForestGreen,filecolor=Magenta}
 \usepackage{relsize}
 
-\usepackage[warnings-off={mathtools-colon,mathtools-overbracket}]{unicode-math}
-\usepackage{mathtools}
-\usepackage{titling}
-\setlength{\droptitle}{-4cm}
+%\setlength{\droptitle}{-4cm}
 % \setmathfont{NewCMMath-Regular.otf}
-\usepackage[default]{fontsetup}
 %\setmathfont[range={\pm,\mp}]{FiraMath-Regular}
 \setmathfont{texgyredejavu-math.otf}[range={cal}, Scale=MatchUppercase]
 \setmathfontface\mm{GFSNeohellenicMath.otf}[Scale=MatchUppercase]
@@ -140,10 +143,12 @@
 
 \usepackage{customdice}
 
+% \usepackage{subdepth}
 % \usepackage{xskak}
 \usepackage{chessfss}
 % \usesymfig
 % \setchessfontfamily{berlin}
+
 
 %% colors
 \definecolor{airforceblue}{rgb}{0.36, 0.54, 0.66}
@@ -1755,7 +1760,8 @@ This page is intentionally left blank.%
 
 \declaretheoremstyle[
   % headfont=\color{blue!40!black}\normalfont\bfseries,
-  headfont=\color{Orange}\sffamily\itshape,
+  % headfont=\color{Orange}\sffamily\itshape,
+  headfont=\normalfont\itshape,
   spaceabove=2pt,
   spacebelow=12pt,
   bodyfont=\normalfont,
@@ -1764,11 +1770,12 @@ This page is intentionally left blank.%
 
 \declaretheoremstyle[
   % headfont=\color{blue!40!black}\normalfont\bfseries,
-  headfont=\color{Cerulean}\sffamily,
+  % headfont=\color{Cerulean}\sffamily,
+  headfont=\normalfont\itshape,
   spaceabove=2pt,
   spacebelow=12pt,
   bodyfont=\normalfont,
-  qed=$\blacksquare$
+  qed=$\square$
 ]{solnhead}
 
 \declaretheoremstyle[
@@ -1804,10 +1811,10 @@ This page is intentionally left blank.%
 
 \declaretheorem[style=solnhead,name=Solution]{solution}
 \declaretheorem[style=solnhead,name=Solution,numbered=no]{solution*}
-\declaretheorem[style=solnhead,name=Proof,sibling=solution,numberwithin=problem]{varproof}
-\declaretheorem[style=solnhead,name=Proof,numbered=no,sibling=solution]{varproof*}
-\declaretheorem[style=subsolnhead,name=Proof,sibling=solution,numberwithin=problem]{varsubproof}
-\declaretheorem[style=subsolnhead,name=Proof,numbered=no,sibling=solution]{varsubproof*}
+\declaretheorem[style=solnhead,name=Proof,sibling=solution,numberwithin=problem]{vproof}
+\declaretheorem[style=solnhead,name=Proof,numbered=no,sibling=solution]{vproof*}
+\declaretheorem[style=subsolnhead,name=Proof,sibling=solution,numberwithin=problem]{subproof}
+\declaretheorem[style=subsolnhead,name=Proof,numbered=no,sibling=solution]{subproof*}
 
 \declaretheorem[style=thmbluebox,name=Theorem]{theorem}
 \declaretheorem[style=thmbluebox,name=Theorem,numbered=no]{theorem*}
@@ -2028,3 +2035,14 @@ space after arrow=0.1ex,
 %               sscript-features={}
 %             ]{Neo Euler}
 \usepackage{circuitikz}
+
+\newcommand{\ex}[1]{\ensuremath{{\!}^{#1}}}
+\usepackage{ifluatex}
+\ifluatex
+  \everymath=\expandafter{%
+    \the\everymath%
+    \Umathsubshiftdown\textstyle=1.75pt}
+  \everydisplay=\expandafter{%
+    \the\everydisplay%
+    \Umathsubshiftdown\displaystyle=1.75pt}
+\fi
