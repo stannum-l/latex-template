@@ -2034,15 +2034,15 @@ space after arrow=0.1ex,
 %             ]{Neo Euler}
 \usepackage{circuitikz}
 
-\newcommand{\ex}[1]{\ensuremath{{\!}^{#1}}}
+\newcommand{\ex}[1]{\ensuremath{{\!\!}^{#1}}}
 \usepackage{ifluatex}
 \ifluatex
   \everymath=\expandafter{%
     \the\everymath%
-    \Umathsubshiftdown\textstyle=1.75pt}
+    \Umathsubshiftdown\textstyle=3pt}
   \everydisplay=\expandafter{%
     \the\everydisplay%
-    \Umathsubshiftdown\displaystyle=1.75pt}
+    \Umathsubshiftdown\displaystyle=3pt}
 \fi
 
 \setmathfont{NewCMMath-Book}[range={"003A}]
